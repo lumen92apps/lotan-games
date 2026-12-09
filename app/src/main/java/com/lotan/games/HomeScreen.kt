@@ -7,7 +7,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Text
@@ -43,11 +45,12 @@ fun GameCard(
 }
 
 @Composable
-fun HomeScreen(onOpenLotan: () -> Unit) {
+fun HomeScreen(onOpenLotan: () -> Unit, onOpenOnline: () -> Unit) {
     Column(
         modifier = Modifier
             .fillMaxSize()
             .background(Color(0xFFF5F0E6))
+            .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -65,6 +68,13 @@ fun HomeScreen(onOpenLotan: () -> Unit) {
             color = Color(0xFF1565C0),
             enabled = true,
             onClick = onOpenLotan
+        )
+        GameCard(
+            title = "لوٽڻ: 2 phone",
+            subtitle = "Do phones par bina internet ke saath khelo",
+            color = Color(0xFF6A1B9A),
+            enabled = true,
+            onClick = onOpenOnline
         )
         GameCard(
             title = "Naya game",
