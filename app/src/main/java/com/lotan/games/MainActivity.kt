@@ -27,12 +27,15 @@ class MainActivity : ComponentActivity() {
             Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFF5F0E6)) {
                 Column(modifier = Modifier.statusBarsPadding()) {
                     if (screen == "home") {
-                        HomeScreen(onOpenLotan = { screen = "lotan" })
+                        HomeScreen(
+                            onOpenLotan = { screen = "lotan" },
+                            onOpenOnline = { screen = "online" }
+                        )
                     } else {
                         TextButton(onClick = { screen = "home" }) {
                             Text("← Wapas")
                         }
-                        GameScreen()
+                        if (screen == "lotan") GameScreen() else OnlineScreen()
                     }
                 }
             }
