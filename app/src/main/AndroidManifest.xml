@@ -15,6 +15,7 @@
         android:usesPermissionFlags="neverForLocation" />
 
     <application
+        android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
         android:theme="@style/Theme.Lotan">
         <activity
